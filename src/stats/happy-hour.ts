@@ -4,9 +4,9 @@ import { Router } from 'express'
 export function laKhungGioVang(at: Date): boolean {
   const vn = new Date(at.getTime() + 7 * 60 * 60 * 1000)
   const thu = vn.getUTCDay()
-  if (thu == 0 || thu == 6) return false
+  if (thu === 0 || thu === 6) return false
   const gio = vn.getUTCHours()
-  return gio == 14 || gio == 15
+  return gio === 14 || gio === 15
 }
 
 export const statsRouter = Router()
