@@ -1,3 +1,4 @@
+import { statsRouter } from './stats/happy-hour'
 import express from 'express'
 import type { Result } from './wallet/wallet'
 import { createStore, earn, getBalance, redeem, transfer } from './wallet/wallet'
@@ -13,6 +14,8 @@ function send<T>(res: express.Response, result: Result<T>): void {
 export function createApp(): express.Express {
   const app = express()
   app.use(express.json())
+  app.use(statsRouter)
+
 
   // Mỗi app có kho dữ liệu riêng
   const store = createStore()
